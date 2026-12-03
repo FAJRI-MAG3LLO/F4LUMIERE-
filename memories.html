@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memories • F4 SMAN 2 Enok</title>
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, #12365e 0%, transparent 45%),
+        linear-gradient(145deg, #061426, #0b2545, #06182e);
+      color: white;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1250px;
+      margin: auto;
+      padding: 25px 0 45px;
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      padding: 25px 10px 20px;
+    }
+
+    .logo {
+      width: 85px;
+      height: 85px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #67c9ff;
+      box-shadow: 0 0 22px #168cff70;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      letter-spacing: 2px;
+      color: #67c9ff;
+      text-shadow: 0 0 15px #168cff80;
+    }
+
+    .header p {
+      color: #c6d9ed;
+      font-size: 13px;
+      margin-top: 8px;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      margin-top: 18px;
+      color: #d7e8f7;
+      font-size: 14px;
+    }
+
+    /* TOMBOL RAHASIA */
+    .secret-area {
+      display: flex;
+      justify-content: flex-end;
+      margin: 5px 0 12px;
+    }
+
+    .secret-btn {
+      text-decoration: none;
+      color: #91a9c1;
+      font-size: 10px;
+      opacity: 0.35;
+      letter-spacing: 1px;
+      padding: 7px 10px;
+      border: 1px solid #42617d;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    .secret-btn:hover {
+      opacity: 1;
+      color: #67c9ff;
+      border-color: #67c9ff;
+    }
+
+    /* FILTER */
+    .filter-area {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .filter-btn {
+      border: 1px solid #315779;
+      background: #102b49;
+      color: #c9d9e9;
+      padding: 10px 23px;
+      border-radius: 25px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: linear-gradient(135deg, #168cff, #43c6e8);
+      color: white;
+      border-color: #67c9ff;
+      box-shadow: 0 0 15px #168cff60;
+    }
+
+    /* INFO */
+    .info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      color: #a9c3dc;
+      font-size: 12px;
+    }
+
+    /* GALERI */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .memory-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(103,201,255,0.18);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.18);
+      animation: muncul 0.4s ease;
+    }
+
+    @keyframes muncul {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .media-box {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #071321;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media-box img,
+    .media-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-box img {
+      cursor: zoom-in;
+      transition: transform 0.3s;
+    }
+
+    .media-box img:hover {
+      transform: scale(1.04);
+    }
+
+    .type-label {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: rgba(0,0,0,0.65);
+      color: white;
+      font-size: 10px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .empty,
+    .loading,
+    .error {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 55px 15px;
+      color: #b9cde0;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid #294969;
+      border-radius: 15px;
+      line-height: 1.8;
+    }
+
+    .error {
+      color: #ffb5b5;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #829db8;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      color: white;
+      background: linear-gradient(135deg, #168cff, #1761ad);
+      padding: 11px 22px;
+      border-radius: 25px;
+      font-size: 13px;
+      box-shadow: 0 0 15px #168cff40;
+    }
+
+    /* ZOOM FOTO */
+    .viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,0.94);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 55px 15px 75px;
+    }
+
+    .viewer.show {
+      display: flex;
+    }
+
+    .viewer img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transform: scale(1);
+      transition: transform 0.2s;
+      cursor: zoom-in;
+      user-select: none;
+    }
+
+    .viewer-close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      color: white;
+      background: #263b50;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .zoom-controls {
+      position: absolute;
+      bottom: 20px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .zoom-controls button {
+      width: 42px;
+      height: 42px;
+      border: 1px solid #67c9ff;
+      border-radius: 50%;
+      background: #102b49;
+      color: white;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* RESPONSIVE */
+    @media (min-width: 650px) {
+      .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 17px;
+      }
+
+      .container {
+        width: 90%;
+      }
+    }
+
+    @media (min-width: 950px) {
+      .gallery {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .header h1 {
+        font-size: 42px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+      <img src="logo.jpg" class="logo" alt="Logo F4">
+
+      <h1>MEMORIES</h1>
+      <p>F4 • SMAN 2 ENOK</p>
+
+      <div class="subtitle">
+        Every moment becomes a memory.
+      </div>
+    </header>
+
+    <!-- TOMBOL OPERATOR RAHASIA -->
+    <div class="secret-area">
+      <a href="operator.html" class="secret-btn">
+        ◈ akses operator
+      </a>
+    </div>
+
+    <!-- FILTER -->
+    <div class="filter-area">
+      <button class="filter-btn active" data-filter="all">
+        Semua
+      </button>
+
+      <button class="filter-btn" data-filter="photo">
+        Foto
+      </button>
+
+      <button class="filter-btn" data-filter="video">
+        Video
+      </button>
+    </div>
+
+    <!-- INFO GALERI -->
+    <div class="info">
+      <span>Kenangan Kelas F4</span>
+      <span id="total">Memuat...</span>
+    </div>
+
+    <!-- GALERI -->
+    <main class="gallery" id="gallery">
+      <div class="loading">
+        Memuat kenangan F4...
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>CLASS F4 • SMAN 2 ENOK</p>
+      <p style="margin-top:7px;">
+        Tiada yang lebih indah dari kebersamaan.
+      </p>
+
+      <a href="index.html" class="back-btn">
+        ← Kembali ke Beranda
+      </a>
+    </footer>
+
+  </div>
+
+  <!-- PEMBUKA FOTO -->
+  <div class="viewer" id="viewer">
+    <button class="viewer-close" id="closeViewer">×</button>
+
+    <img id="viewerImage" src="" alt="Foto kenangan">
+
+    <div class="zoom-controls">
+      <button id="zoomOut">−</button>
+      <button id="zoomIn">+</button>
+      <button id="zoomReset">⟳</button>
+    </div>
+  </div>
+
+  <script>
+    // ==================================
+    // 1. PENGATURAN SUPABASE
+    // ==================================
+
+    const SUPABASE_URL =
+      "https://kyipbrhojcplpevyfbmn.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_Vs7AWQc12WbMpl9DseFwSg_Ybe7McbE";
+
+    const BUCKET_NAME = "memories";
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+
+    // ==================================
+    // 2. ELEMEN HALAMAN
+    // ==================================
+
+    const gallery = document.getElementById("gallery");
+    const total = document.getElementById("total");
+    const filterButtons =
+      document.querySelectorAll(".filter-btn");
+
+    let memories = [];
+    let activeFilter = "all";
+
+
+    // ==================================
+    // 3. CEK JENIS FILE
+    // ==================================
+
+    function getFileType(file) {
+      const mime = file.metadata?.mimetype || "";
+      const name = file.name.toLowerCase();
+
+      if (
+        mime.startsWith("image/") ||
+        /\.(jpg|jpeg|png|gif|webp|bmp|avif)$/i.test(name)
+      ) {
+        return "photo";
+      }
+
+      if (
+        mime.startsWith("video/") ||
+        /\.(mp4|webm|mov|m4v|ogv)$/i.test(name)
+      ) {
+        return "video";
+      }
+
+      return null;
+    }
+
+
+    // ==================================
+    // 4. MENGAMBIL DATA DARI SUPABASE
+    // ==================================
+
+    async function loadMemories() {
+      gallery.innerHTML = `
+        <div class="loading">
+          Memuat kenangan F4...
+        </div>
+      `;
+
+      try {
+        const { data, error } = await db
+          .storage
+          .from(BUCKET_NAME)
+          .list("", {
+            limit: 1000,
+            sortBy: {
+              column: "created_at",
+              order: "desc"
+            }
+          });
+
+        if (error) throw error;
+
+        memories = (data || [])
+          .filter(file => file.name && file.name !== ".emptyFolderPlaceholder")
+          .map(file => {
+            const type = getFileType(file);
+
+            if (!type) return null;
+
+            const { data: publicData } = db
+              .storage
+              .from(BUCKET_NAME)
+              .getPublicUrl(file.name);
+
+            return {
+              name: file.name,
+              type: type,
+              url: publicData.publicUrl,
+              date: file.created_at || file.updated_at || ""
+            };
+          })
+          .filter(Boolean);
+
+        // Urutkan terbaru ke terlama
+        memories.sort((a, b) => {
+          return new Date(b.date) - new Date(a.date);
+        });
+
+        renderGallery();
+
+      } catch (error) {
+        console.error("Supabase error:", error);
+
+        gallery.innerHTML = `
+          <div class="error">
+            Gagal memuat kenangan.<br>
+            Periksa koneksi atau pengaturan Supabase.
+          </div>
+        `;
+
+        total.textContent = "Gagal memuat";
+      }
+    }
+
+
+    // ==================================
+    // 5. MENAMPILKAN GALERI
+    // ==================================
+
+    function renderGallery() {
+      gallery.innerHTML = "";
+
+      let filtered = memories;
+
+      if (activeFilter !== "all") {
+        filtered = memories.filter(item => {
+          return item.type === activeFilter;
+        });
+      }
+
+      total.textContent =
+        filtered.length + " kenangan";
+
+      if (filtered.length === 0) {
+        gallery.innerHTML = `
+          <div class="empty">
+            Belum ada kenangan di kategori ini.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "memory-card";
+
+        const mediaBox = document.createElement("div");
+        mediaBox.className = "media-box";
+
+        const label = document.createElement("span");
+        label.className = "type-label";
+        label.textContent =
+          item.type === "photo" ? "FOTO" : "VIDEO";
+
+        mediaBox.appendChild(label);
+
+        if (item.type === "photo") {
+          const img = document.createElement("img");
+
+          img.src = item.url;
+          img.alt = "Kenangan F4";
+          img.loading = "lazy";
+
+          img.addEventListener("click", () => {
+            openViewer(item.url);
+          });
+
+          mediaBox.appendChild(img);
+
+        } else {
+          const video = document.createElement("video");
+
+          video.src = item.url;
+          video.controls = true;
+          video.preload = "metadata";
+          video.playsInline = true;
+
+          mediaBox.appendChild(video);
+        }
+
+        card.appendChild(mediaBox);
+        gallery.appendChild(card);
+      });
+    }
+
+
+    // ==================================
+    // 6. FILTER FOTO DAN VIDEO
+    // ==================================
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(btn => {
+          btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        activeFilter = button.dataset.filter;
+
+        renderGallery();
+      });
+    });
+
+
+    // ==================================
+    // 7. ZOOM FOTO
+    // ==================================
+
+    const viewer = document.getElementById("viewer");
+    const viewerImage = document.getElementById("viewerImage");
+
+    let zoom = 1;
+
+    function openViewer(url) {
+      viewerImage.src = url;
+      viewer.classList.add("show");
+      zoom = 1;
+      updateZoom();
+    }
+
+    function closeViewer() {
+      viewer.classList.remove("show");
+      viewerImage.src = "";
+      zoom = 1;
+    }
+
+    function updateZoom() {
+      viewerImage.style.transform = `scale(${zoom})`;
+    }
+
+    document
+      .getElementById("closeViewer")
+      .addEventListener("click", closeViewer);
+
+    document
+      .getElementById("zoomIn")
+      .addEventListener("click", () => {
+        zoom = Math.min(zoom + 0.25, 4);
+        updateZoom();
+      });
+
+    document
+      .getElementById("zoomOut")
+      .addEventListener("click", () => {
+        zoom = Math.max(zoom - 0.25, 1);
+        updateZoom();
+      });
+
+    document
+      .getElementById("zoomReset")
+      .addEventListener("click", () => {
+        zoom = 1;
+        updateZoom();
+      });
+
+    viewer.addEventListener("click", event => {
+      if (event.target === viewer) {
+        closeViewer();
+      }
+    });
+
+    viewerImage.addEventListener("dblclick", () => {
+      zoom = zoom === 1 ? 2 : 1;
+      updateZoom();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeViewer();
+      }
+    });
+
+
+    // ==================================
+    // 8. JALANKAN HALAMAN
+    // ==================================
+
+    loadMemories();
+
+  </script>
+
+</body>
+</html>

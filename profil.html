@@ -1,0 +1,881 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Siswa - F4 SMAN 2 Enok</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: white;
+      background:
+        radial-gradient(circle at top right, #123c68, transparent 35%),
+        linear-gradient(135deg, #050d1f, #0a1f40, #050d1f);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(#4cc9ff 1px, transparent 1px);
+      background-size: 35px 35px;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    header {
+      padding: 18px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(5, 13, 31, 0.75);
+      border-bottom: 1px solid rgba(76, 201, 255, 0.2);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #4cc9ff;
+      box-shadow: 0 0 15px #4cc9ff66;
+    }
+
+    .brand h2 {
+      font-size: 16px;
+    }
+
+    .brand p {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #4cc9ff;
+    }
+
+    .back-btn {
+      text-decoration: none;
+      color: #4cc9ff;
+      border: 1px solid #4cc9ff;
+      border-radius: 25px;
+      padding: 9px 16px;
+      font-size: 11px;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      color: #050d1f;
+      background: #4cc9ff;
+      box-shadow: 0 0 15px #4cc9ff;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 950px;
+      margin: auto;
+      padding: 45px 0;
+    }
+
+    .heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .heading span {
+      color: #f5c451;
+      font-size: 11px;
+      letter-spacing: 4px;
+    }
+
+    .heading h1 {
+      font-size: clamp(27px, 5vw, 40px);
+      margin-top: 8px;
+    }
+
+    .heading h1 strong {
+      color: #4cc9ff;
+    }
+
+    .line {
+      width: 70px;
+      height: 3px;
+      margin: 15px auto;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #4cc9ff, #f5c451);
+      box-shadow: 0 0 12px #4cc9ff;
+    }
+
+    .profile-card {
+      position: relative;
+      padding: 30px;
+      border-radius: 24px;
+      border: 1px solid rgba(76, 201, 255, 0.25);
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #4cc9ff, #f5c451, transparent);
+    }
+
+    .profile-top {
+      text-align: center;
+      padding-bottom: 25px;
+      border-bottom: 1px solid rgba(76, 201, 255, 0.2);
+    }
+
+    .photo {
+      width: 155px;
+      height: 155px;
+      padding: 5px;
+      margin: 0 auto 18px;
+      border: 2px solid #4cc9ff;
+      border-radius: 50%;
+      box-shadow: 0 0 25px #4cc9ff66;
+      overflow: hidden;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      display: none;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .student-number {
+      color: #f5c451;
+      font-size: 12px;
+      letter-spacing: 3px;
+      margin-bottom: 7px;
+    }
+
+    .profile-top h2 {
+      font-size: clamp(19px, 4vw, 25px);
+      margin-bottom: 5px;
+    }
+
+    .nickname {
+      color: #4cc9ff;
+      font-size: 13px;
+    }
+
+    .gender {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 16px;
+      border: 1px solid #4cc9ff55;
+      border-radius: 20px;
+      background: #4cc9ff18;
+      color: #8bdcff;
+      font-size: 11px;
+    }
+
+    .section-title {
+      color: #4cc9ff;
+      font-size: 14px;
+      margin: 25px 0 15px;
+      letter-spacing: 1px;
+    }
+
+    .biodata {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .bio-item {
+      padding: 15px;
+      border: 1px solid rgba(76, 201, 255, 0.15);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .bio-item small {
+      display: block;
+      color: #91a7c0;
+      font-size: 10px;
+      margin-bottom: 6px;
+    }
+
+    .bio-item p {
+      font-size: 13px;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .motto {
+      margin-top: 22px;
+      padding: 20px;
+      text-align: center;
+      border-radius: 15px;
+      border: 1px solid rgba(245, 196, 81, 0.3);
+      background: rgba(245, 196, 81, 0.07);
+    }
+
+    .motto small {
+      display: block;
+      color: #f5c451;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .motto p {
+      font-size: 14px;
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      text-align: center;
+      padding: 11px 18px;
+      border-radius: 25px;
+      border: 1px solid #4cc9ff;
+      color: #4cc9ff;
+      font-size: 11px;
+      transition: 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #4cc9ff;
+      color: #050d1f;
+      box-shadow: 0 0 15px #4cc9ff88;
+    }
+
+    .navigation .disabled {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .not-found {
+      display: none;
+      text-align: center;
+      padding: 50px 15px;
+    }
+
+    .not-found h2 {
+      color: #f5c451;
+      margin-bottom: 10px;
+    }
+
+    .not-found a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #4cc9ff;
+    }
+
+    footer {
+      padding: 25px 15px;
+      text-align: center;
+      color: #8299b5;
+      font-size: 11px;
+      letter-spacing: 2px;
+      border-top: 1px solid rgba(76, 201, 255, 0.15);
+    }
+
+    footer strong {
+      color: #4cc9ff;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 14px 5%;
+      }
+
+      .brand h2 {
+        font-size: 13px;
+      }
+
+      .brand img {
+        width: 39px;
+        height: 39px;
+      }
+
+      .back-btn {
+        padding: 8px 12px;
+        font-size: 10px;
+      }
+
+      .container {
+        width: 92%;
+        padding: 35px 0;
+      }
+
+      .profile-card {
+        padding: 22px 15px;
+      }
+
+      .photo {
+        width: 135px;
+        height: 135px;
+      }
+
+      .biodata {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .navigation a {
+        padding: 10px 12px;
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="logo.jpg" alt="Logo F4">
+      <div>
+        <h2>CLASS F4</h2>
+        <p>SMAN 2 ENOK</p>
+      </div>
+    </div>
+
+    <a href="anggota.html" class="back-btn">← Anggota</a>
+  </header>
+
+  <main class="container">
+
+    <div class="heading">
+      <span>STUDENT PROFILE</span>
+      <h1>Profil <strong>Siswa</strong></h1>
+      <div class="line"></div>
+    </div>
+
+    <div class="profile-card" id="profileCard">
+
+      <div class="profile-top">
+
+        <div class="photo">
+
+          <!-- Semua foto dipanggil langsung dari HTML -->
+
+          <img id="foto1" src="1.jpg" alt="Foto Ade Subagyo">
+          <img id="foto2" src="2.jpg" alt="Foto Adinda Ramona Sari">
+          <img id="foto3" src="3.jpg" alt="Foto Alfin Juanda Saputra">
+          <img id="foto4" src="4.jpg" alt="Foto Aulia Zahra">
+          <img id="foto5" src="5.jpg" alt="Foto Cinta Syafika Putri">
+          <img id="foto6" src="6.jpg" alt="Foto Daffa Habibie Zikrillah">
+          <img id="foto7" src="7.jpg" alt="Foto Dinda Novira">
+          <img id="foto8" src="8.jpg" alt="Foto Fathurrahman">
+          <img id="foto9" src="9.jpg" alt="Foto Haifa Amira">
+          <img id="foto10" src="10.jpg" alt="Foto Herian Sabino">
+          <img id="foto11" src="11.jpg" alt="Foto Indri Nurmaya Suci">
+          <img id="foto12" src="12.jpg" alt="Foto Lila Pintan Nugrahi">
+          <img id="foto13" src="13.jpg" alt="Foto M Maulana Fajri">
+          <img id="foto14" src="14.jpg" alt="Foto M Rendra Hidayattullah">
+          <img id="foto15" src="15.jpg" alt="Foto Mahdalena">
+          <img id="foto16" src="16.jpg" alt="Foto Melsa Putri Liega">
+          <img id="foto17" src="17.jpg" alt="Foto Muhammad Ardiansyah">
+          <img id="foto18" src="18.jpg" alt="Foto Muhammad Hanapi">
+          <img id="foto19" src="19.jpg" alt="Foto Nabil Aufa Satriaji">
+          <img id="foto20" src="20.jpg" alt="Foto Nabila Rahmanda">
+          <img id="foto21" src="21.jpg" alt="Foto Nabilla Azzahra">
+          <img id="foto22" src="22.jpg" alt="Foto Nia Rahmadani">
+          <img id="foto23" src="23.jpg" alt="Foto Nur Hafizah Hanif">
+          <img id="foto24" src="24.jpg" alt="Foto Nurassyifa Arrizqi">
+          <img id="foto25" src="25.jpg" alt="Foto Putri Nur Adelia">
+          <img id="foto26" src="26.jpg" alt="Foto Ramadhani Agustina">
+          <img id="foto27" src="27.jpg" alt="Foto Reza Okta Ariana">
+          <img id="foto28" src="28.jpg" alt="Foto Rifatul Akbar">
+          <img id="foto29" src="29.jpg" alt="Foto Rizqi Taufiqurahman">
+          <img id="foto30" src="30.jpg" alt="Foto Tiara Safitri">
+          <img id="foto31" src="31.jpg" alt="Foto Ulfa Aulia">
+          <img id="foto32" src="32.jpg" alt="Foto Usma Luna">
+          <img id="foto33" src="33.jpg" alt="Foto Wita">
+          <img id="foto34" src="34.jpg" alt="Foto Zahwa Sasabila">
+          <img id="foto35" src="35.jpg" alt="Foto Ica">
+
+        </div>
+
+        <div class="student-number" id="nomor"></div>
+        <h2 id="nama"></h2>
+        <p class="nickname" id="panggilan"></p>
+        <span class="gender" id="gender"></span>
+
+      </div>
+
+      <h3 class="section-title">✦ BIODATA SISWA</h3>
+
+      <div class="biodata">
+
+        <div class="bio-item">
+          <small>Nama Lengkap</small>
+          <p id="namaLengkap"></p>
+        </div>
+
+        <div class="bio-item">
+          <small>Nama Panggilan</small>
+          <p id="namaPanggilan"></p>
+        </div>
+
+        <div class="bio-item">
+          <small>Tempat Lahir</small>
+          <p id="tempatLahir"></p>
+        </div>
+
+        <div class="bio-item">
+          <small>Tanggal Lahir</small>
+          <p id="tanggalLahir"></p>
+        </div>
+
+        <div class="bio-item">
+          <small>Cita-cita</small>
+          <p id="citaCita"></p>
+        </div>
+
+      </div>
+
+      <div class="motto">
+        <small>✦ MOTTO HIDUP ✦</small>
+        <p id="motto"></p>
+      </div>
+
+      <div class="navigation">
+        <a href="#" id="sebelumnya">← Sebelumnya</a>
+        <a href="anggota.html">Daftar Anggota</a>
+        <a href="#" id="berikutnya">Berikutnya →</a>
+      </div>
+
+    </div>
+
+    <div class="not-found" id="notFound">
+      <h2>Profil Tidak Ditemukan</h2>
+      <p>Nomor profil yang kamu cari tidak tersedia.</p>
+      <a href="anggota.html">Kembali ke Anggota Kelas</a>
+    </div>
+
+  </main>
+
+  <footer>
+    CLASS <strong>F4</strong> • SMAN 2 ENOK
+    <br><br>
+    Tiada yang lebih indah dari kebersamaan.
+  </footer>
+
+  <script>
+    const siswa = [
+      {
+        nama: "ADE SUBAGYO",
+        panggilan: "Jio Tamfan",
+        gender: "Putra",
+        tempat: "Harapan Tani",
+        tanggal: "23-12-2009",
+        cita: "Pengusaha",
+        motto: "Kesuksesan dibangun dari keberanian untuk memulai."
+      },
+      {
+        nama: "ADINDA RAMONA SARI",
+        panggilan: "Dinda Kiyowo",
+        gender: "Putri",
+        tempat: "Bagan Jaya",
+        tanggal: "25-11-2010",
+        cita: "Pengacara",
+        motto: "Jadilah pribadi yang teguh pada kebenaran."
+      },
+      {
+        nama: "ALFIN JUANDA SAPUTRA",
+        panggilan: "Alpin",
+        gender: "Putra",
+        tempat: "Harapan Tani",
+        tanggal: "23-04-2010",
+        cita: "Dokter Spesialis Bedah",
+        motto: "Terus melangkah, karena setiap usaha punya arti."
+      },
+      {
+        nama: "AULIA ZAHRA",
+        panggilan: "Zahra",
+        gender: "Putri",
+        tempat: "Bagan Jaya",
+        tanggal: "06-07-2010",
+        cita: "Dokter",
+        motto: "Ilmu dan kepedulian adalah bekal untuk bermanfaat."
+      },
+      {
+        nama: "CINTA SYAFIKA PUTRI",
+        panggilan: "Cinta",
+        gender: "Putri",
+        tempat: "Tembilahan",
+        tanggal: "22-12-2009",
+        cita: "Guru",
+        motto: "Jadilah cahaya yang membantu orang lain menemukan jalan."
+      },
+      {
+        nama: "DAFFA HABIBIE ZIKRILLAH",
+        panggilan: "Dapa / Dafa",
+        gender: "Putra",
+        tempat: "KM5",
+        tanggal: "24-06-2010",
+        cita: "Joki drag",
+        motto: "Fokus pada tujuan, nikmati proses, dan terus berkembang."
+      },
+      {
+        nama: "DINDA NOVIRA",
+        panggilan: "Dinda Gemes",
+        gender: "Putri",
+        tempat: "Parit Teluk Medan",
+        tanggal: "18-11-2009",
+        cita: "Pembalap",
+        motto: "Keberanian membuat mimpi berani menjadi nyata."
+      },
+      {
+        nama: "FATHURRAHMAN",
+        panggilan: "Patuy",
+        gender: "Putra",
+        tempat: "Suhada",
+        tanggal: "24-05-2010",
+        cita: "Pengusaha",
+        motto: "Disiplin hari ini adalah peluang untuk esok hari."
+      },
+      {
+        nama: "HAIFA AMIRA",
+        panggilan: "Mira",
+        gender: "Putri",
+        tempat: "Sibolga",
+        tanggal: "21-06-2010",
+        cita: "Kuliah di ITEBE",
+        motto: "Jangan berhenti belajar sebelum meraih impian."
+      },
+      {
+        nama: "HERIAN SABINO",
+        panggilan: "Iyan",
+        gender: "Putra",
+        tempat: "Bagan Jaya",
+        tanggal: "06-01-2011",
+        cita: "Dokter",
+        motto: "Menjadi hebat berarti mampu memberi manfaat."
+      },
+      {
+        nama: "INDRI NURMAYA SUCI",
+        panggilan: "Indri",
+        gender: "Putri",
+        tempat: "Kuala Enok",
+        tanggal: "16-06-2010",
+        cita: "Guru / Apoteker",
+        motto: "Ilmu yang dibagikan akan menjadi kebaikan."
+      },
+      {
+        nama: "LILA PINTAN NUGRAHI",
+        panggilan: "Lilac",
+        gender: "Putri",
+        tempat: "Kulon Progo",
+        tanggal: "12-03-2010",
+        cita: "Engineering",
+        motto: "Berpikir luas, berkarya nyata, dan terus mencoba."
+      },
+      {
+        nama: "M. MAULANA FAJRI",
+        panggilan: "DG Mapatca'",
+        gender: "Putra",
+        tempat: "Harapan Tani",
+        tanggal: "28-07-2009",
+        cita: "Mine Plan Engineer",
+        motto: "Disiplin adalah kunci, konsistensi adalah jalan menuju prestasi."
+      },
+      {
+        nama: "M. RENDRA HIDAYATTULLAH",
+        panggilan: "Rendra",
+        gender: "Putra",
+        tempat: "Bagan Jaya",
+        tanggal: "03-03-2010",
+        cita: "Pengusaha / Abdi Negara",
+        motto: "Berdiri teguh, bekerja tulus, dan bertanggung jawab."
+      },
+      {
+        nama: "MAHDALENA",
+        panggilan: "Lena",
+        gender: "Putri",
+        tempat: "Parit Bangka",
+        tanggal: "07-12-2009",
+        cita: "Dokter",
+        motto: "Kebaikan kecil dapat membawa perubahan besar."
+      },
+      {
+        nama: "MELSA PUTRI LIEGA",
+        panggilan: "Samel",
+        gender: "Putri",
+        tempat: "Rumbai Jaya",
+        tanggal: "26-07-2010",
+        cita: "Kowal",
+        motto: "Keteguhan hati membawa langkah menuju cita-cita."
+      },
+      {
+        nama: "MUHAMMAD ARDIANSYAH",
+        panggilan: "Ardi",
+        gender: "Putra",
+        tempat: "Suhada",
+        tanggal: "15-06-2010",
+        cita: "Pengusaha",
+        motto: "Bekerja keras dengan pikiran jernih dan hati yang kuat."
+      },
+      {
+        nama: "MUHAMMAD HANAPI",
+        panggilan: "Hanapi",
+        gender: "Putra",
+        tempat: "Teluk Jira",
+        tanggal: "13-04-2009",
+        cita: "TNI",
+        motto: "Pengabdian dimulai dari tanggung jawab pada diri sendiri."
+      },
+      {
+        nama: "NABIL AUFA SATRIAJI",
+        panggilan: "Nabil",
+        gender: "Putra",
+        tempat: "Tembilahan",
+        tanggal: "13-08-2010",
+        cita: "Pilot",
+        motto: "Berani bermimpi tinggi, tekun dalam setiap langkah."
+      },
+      {
+        nama: "NABILA RAHMANDA",
+        panggilan: "Bila / Bilbil",
+        gender: "Putri",
+        tempat: "Rumbai Jaya",
+        tanggal: "24-08-2010",
+        cita: "Psikolog",
+        motto: "Memahami sesama adalah awal dari kepedulian."
+      },
+      {
+        nama: "NABILLA AZZAHRA",
+        panggilan: "Abil",
+        gender: "Putri",
+        tempat: "Bagan Jaya",
+        tanggal: "20-06-2010",
+        cita: "Financial freedom",
+        motto: "Bijak mengelola hari ini, siap menyambut masa depan."
+      },
+      {
+        nama: "NIA RAHMADANI",
+        panggilan: "Anya Cantik",
+        gender: "Putri",
+        tempat: "KM Nine",
+        tanggal: "12-08-2010",
+        cita: "Perawat",
+        motto: "Ketulusan dalam membantu adalah bentuk kekuatan."
+      },
+      {
+        nama: "NUR HAFIZAH HANIF",
+        panggilan: "Hanif / Hamik / Mik",
+        gender: "Putri",
+        tempat: "Bagan Jaya",
+        tanggal: "16-09-2010",
+        cita: "Psikolog",
+        motto: "Dengarkan dengan hati, pahami dengan pikiran."
+      },
+      {
+        nama: "NURASSYIFA ARRIZQI",
+        panggilan: "Syifa",
+        gender: "Putri",
+        tempat: "Parit Hidayat",
+        tanggal: "19-10-2009",
+        cita: "Dokter",
+        motto: "Jadilah alasan hadirnya harapan bagi orang lain."
+      },
+      {
+        nama: "PUTRI NUR ADELIA",
+        panggilan: "Putri",
+        gender: "Putri",
+        tempat: "Bagan Jaya",
+        tanggal: "13-01-2010",
+        cita: "Bidan",
+        motto: "Kelembutan dan keteguhan dapat berjalan bersama."
+      },
+      {
+        nama: "RAMADHANI AGUSTINA",
+        panggilan: "Hani",
+        gender: "Putri",
+        tempat: "Bagan Jaya",
+        tanggal: "27-08-2010",
+        cita: "Dokter",
+        motto: "Jadikan setiap tantangan sebagai ruang untuk bertumbuh."
+      },
+      {
+        nama: "REZA OKTA ARIANA",
+        panggilan: "Eja",
+        gender: "Putri",
+        tempat: "Rumbai",
+        tanggal: "27-10-2009",
+        cita: "Tour Guide",
+        motto: "Dunia luas untuk dijelajahi, pengalaman untuk dipelajari."
+      },
+      {
+        nama: "RIFATUL AKBAR",
+        panggilan: "Abay",
+        gender: "Putra",
+        tempat: "Rumbay",
+        tanggal: "25-06-2009",
+        cita: "Pengusaha",
+        motto: "Kesempatan datang kepada mereka yang mau berusaha."
+      },
+      {
+        nama: "RIZQI TAUFIQURAHMAN",
+        panggilan: "Topek / Iki",
+        gender: "Putra",
+        tempat: "Suhada",
+        tanggal: "19-02-2010",
+        cita: "Damkar / Bombe",
+        motto: "Berani menolong, siap belajar, dan tulus mengabdi."
+      },
+      {
+        nama: "TIARA SAFITRI",
+        panggilan: "Tiara",
+        gender: "Putri",
+        tempat: "Karya Tani",
+        tanggal: "04-07-2009",
+        cita: "Dokter / Bidan",
+        motto: "Harapan tumbuh dari usaha yang dilakukan dengan sabar."
+      },
+      {
+        nama: "ULFA AULIA",
+        panggilan: "Lia",
+        gender: "Putri",
+        tempat: "Rumbai Jaya",
+        tanggal: "29-08-2010",
+        cita: "Dokter",
+        motto: "Terus berbuat baik, terus belajar menjadi lebih baik."
+      },
+      {
+        nama: "USMA LUNA",
+        panggilan: "Luna",
+        gender: "Putri",
+        tempat: "Bagan Jaya",
+        tanggal: "26-08-2010",
+        cita: "Dokter",
+        motto: "Langkah sederhana yang konsisten membawa hasil bermakna."
+      },
+      {
+        nama: "WITA",
+        panggilan: "Thaa",
+        gender: "Putri",
+        tempat: "Rumbai",
+        tanggal: "17-09-2010",
+        cita: "Psikolog",
+        motto: "Jadilah pendengar yang baik dan pribadi yang menguatkan."
+      },
+      {
+        nama: "ZAHWA SASABILLA",
+        panggilan: "Zahwa",
+        gender: "Putri",
+        tempat: "Pekan Tua",
+        tanggal: "22-07-2010",
+        cita: "Dokter",
+        motto: "Masa depan cerah dimulai dari usaha hari ini."
+      },
+      {
+        nama: "ICHA ALIFFIA PUTRI",
+        panggilan: "Icha",
+        gender: "Putri",
+        tempat: "Rumbai Jaya",
+        tanggal: "16-07-2010",
+        cita: "Dokter",
+        motto: "Teruslah menjadi diri sendiri dan berani meraih mimpi."
+      }
+    ];
+
+    // Mengambil nomor profil dari URL
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get("id")) || 1;
+
+    const profileCard = document.getElementById("profileCard");
+    const notFound = document.getElementById("notFound");
+
+    if (id >= 1 && id <= siswa.length) {
+
+      const data = siswa[id - 1];
+
+      // Menampilkan foto sesuai nomor siswa
+      const semuaFoto = document.querySelectorAll(".photo img");
+
+      semuaFoto.forEach(function(foto) {
+        foto.style.display = "none";
+      });
+
+      const fotoAktif = document.getElementById("foto" + id);
+
+      if (fotoAktif) {
+        fotoAktif.style.display = "block";
+      }
+
+      // Menampilkan biodata
+      document.getElementById("nomor").textContent =
+        "STUDENT NUMBER " + String(id).padStart(2, "0");
+
+      document.getElementById("nama").textContent = data.nama;
+      document.getElementById("panggilan").textContent =
+        "Nama panggilan: " + data.panggilan;
+
+      document.getElementById("gender").textContent = data.gender;
+
+      document.getElementById("namaLengkap").textContent = data.nama;
+      document.getElementById("namaPanggilan").textContent = data.panggilan;
+      document.getElementById("tempatLahir").textContent = data.tempat;
+      document.getElementById("tanggalLahir").textContent = data.tanggal;
+      document.getElementById("citaCita").textContent = data.cita;
+      document.getElementById("motto").textContent = data.motto;
+
+      // Tombol profil sebelumnya
+      const sebelumnya = document.getElementById("sebelumnya");
+
+      if (id > 1) {
+        sebelumnya.href = "profil.html?id=" + (id - 1);
+      } else {
+        sebelumnya.classList.add("disabled");
+      }
+
+      // Tombol profil berikutnya
+      const berikutnya = document.getElementById("berikutnya");
+
+      if (id < siswa.length) {
+        berikutnya.href = "profil.html?id=" + (id + 1);
+      } else {
+        berikutnya.classList.add("disabled");
+      }
+
+    } else {
+      profileCard.style.display = "none";
+      notFound.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
+
+      
