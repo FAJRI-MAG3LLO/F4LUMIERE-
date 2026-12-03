@@ -2,692 +2,824 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Memories • F4 SMAN 2 Enok</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memories | F4 SMAN 2 Enok</title>
 
-  <!-- Supabase -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background:
-        radial-gradient(circle at top, #12365e 0%, transparent 45%),
-        linear-gradient(145deg, #061426, #0b2545, #06182e);
-      color: white;
-      min-height: 100vh;
-    }
+:root {
+  --blue: #67c9ff;
+  --cyan: #43e6d0;
+  --muted: rgba(255,255,255,.62);
+  --panel: rgba(255,255,255,.065);
+}
 
-    .container {
-      width: 92%;
-      max-width: 1250px;
-      margin: auto;
-      padding: 25px 0 45px;
-    }
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% -10%, #174d79 0%, transparent 48%),
+    radial-gradient(circle at 0% 50%, #102b4b 0%, transparent 35%),
+    linear-gradient(145deg,#061426,#0b2545,#06182e);
+  background-attachment: fixed;
+}
 
-    /* HEADER */
-    .header {
-      text-align: center;
-      padding: 25px 10px 20px;
-    }
+button {
+  font-family: inherit;
+}
 
-    .logo {
-      width: 85px;
-      height: 85px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 3px solid #67c9ff;
-      box-shadow: 0 0 22px #168cff70;
-      margin-bottom: 14px;
-    }
+.container {
+  width: 92%;
+  max-width: 1250px;
+  margin: auto;
+  padding: 28px 0 45px;
+}
 
-    .header h1 {
-      font-size: 32px;
-      letter-spacing: 2px;
-      color: #67c9ff;
-      text-shadow: 0 0 15px #168cff80;
-    }
+/* HEADER */
 
-    .header p {
-      color: #c6d9ed;
-      font-size: 13px;
-      margin-top: 8px;
-      letter-spacing: 2px;
-    }
+.header {
+  text-align: center;
+  padding: 25px 10px 28px;
+}
 
-    .subtitle {
-      margin-top: 18px;
-      color: #d7e8f7;
-      font-size: 14px;
-    }
+.logo-wrap {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+  padding: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,var(--blue),var(--cyan));
+  box-shadow: 0 0 30px #168cff65;
+}
 
-    /* TOMBOL RAHASIA */
-    .secret-area {
-      display: flex;
-      justify-content: flex-end;
-      margin: 5px 0 12px;
-    }
+.logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #0b2545;
+}
 
-    .secret-btn {
-      text-decoration: none;
-      color: #91a9c1;
-      font-size: 10px;
-      opacity: 0.35;
-      letter-spacing: 1px;
-      padding: 7px 10px;
-      border: 1px solid #42617d;
-      border-radius: 20px;
-      transition: 0.3s;
-    }
+.header h1 {
+  font-size: clamp(30px,7vw,49px);
+  letter-spacing: 5px;
+  font-weight: 900;
+  background: linear-gradient(90deg,#fff,var(--blue),var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
-    .secret-btn:hover {
-      opacity: 1;
-      color: #67c9ff;
-      border-color: #67c9ff;
-    }
+.header .school {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #b8d5ec;
+  margin-top: 10px;
+}
 
-    /* FILTER */
-    .filter-area {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 25px;
-    }
+.header .subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 18px;
+}
 
-    .filter-btn {
-      border: 1px solid #315779;
-      background: #102b49;
-      color: #c9d9e9;
-      padding: 10px 23px;
-      border-radius: 25px;
-      font-size: 13px;
-      cursor: pointer;
-      transition: 0.25s;
-    }
+/* GARIS DEKORASI */
 
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: linear-gradient(135deg, #168cff, #43c6e8);
-      color: white;
-      border-color: #67c9ff;
-      box-shadow: 0 0 15px #168cff60;
-    }
+.line {
+  width: 75px;
+  height: 3px;
+  border-radius: 10px;
+  margin: 17px auto 0;
+  background: linear-gradient(90deg,var(--blue),var(--cyan));
+  box-shadow: 0 0 12px var(--blue);
+}
 
-    /* INFO */
-    .info {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 15px;
-      color: #a9c3dc;
-      font-size: 12px;
-    }
+/* SECRET BUTTON */
 
-    /* GALERI */
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 13px;
-    }
+.secret-area {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 15px;
+}
 
-    .memory-card {
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(103,201,255,0.18);
-      border-radius: 15px;
-      overflow: hidden;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.18);
-      animation: muncul 0.4s ease;
-    }
+.secret-btn {
+  color: #7893ac;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 9px 13px;
+  border: 1px solid #34516c;
+  border-radius: 30px;
+  opacity: .3;
+  transition: .3s;
+}
 
-    @keyframes muncul {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+.secret-btn:hover {
+  opacity: 1;
+  color: var(--cyan);
+  border-color: var(--cyan);
+  box-shadow: 0 0 15px #43e6d044;
+}
 
-    .media-box {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background: #071321;
-      position: relative;
-      overflow: hidden;
-    }
+/* FILTER */
 
-    .media-box img,
-    .media-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+.filter-wrapper {
+  background: var(--panel);
+  border: 1px solid rgba(103,201,255,.16);
+  border-radius: 17px;
+  padding: 13px;
+  margin-bottom: 25px;
+  backdrop-filter: blur(15px);
+}
 
-    .media-box img {
-      cursor: zoom-in;
-      transition: transform 0.3s;
-    }
+.filter-title {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 12px;
+}
 
-    .media-box img:hover {
-      transform: scale(1.04);
-    }
+.filter-area {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+}
 
-    .type-label {
-      position: absolute;
-      top: 9px;
-      left: 9px;
-      padding: 5px 9px;
-      border-radius: 20px;
-      background: rgba(0,0,0,0.65);
-      color: white;
-      font-size: 10px;
-      z-index: 2;
-      pointer-events: none;
-    }
+.filter-btn {
+  flex: 1;
+  max-width: 150px;
+  padding: 11px 8px;
+  border: 1px solid #315779;
+  border-radius: 12px;
+  color: #c8dced;
+  background: #102b49;
+  cursor: pointer;
+  font-size: 12px;
+  transition: .25s;
+}
 
-    .empty,
-    .loading,
-    .error {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 55px 15px;
-      color: #b9cde0;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid #294969;
-      border-radius: 15px;
-      line-height: 1.8;
-    }
+.filter-btn.active,
+.filter-btn:hover {
+  background: linear-gradient(135deg,#168cff,#43c6e8);
+  color: white;
+  border-color: var(--blue);
+  box-shadow: 0 0 18px #168cff55;
+}
 
-    .error {
-      color: #ffb5b5;
-    }
+/* INFO */
 
-    /* FOOTER */
-    .footer {
-      text-align: center;
-      margin-top: 40px;
-      color: #829db8;
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
+.gallery-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  gap: 10px;
+}
 
-    .back-btn {
-      display: inline-block;
-      margin-top: 20px;
-      text-decoration: none;
-      color: white;
-      background: linear-gradient(135deg, #168cff, #1761ad);
-      padding: 11px 22px;
-      border-radius: 25px;
-      font-size: 13px;
-      box-shadow: 0 0 15px #168cff40;
-    }
+.gallery-heading h2 {
+  font-size: 15px;
+  color: #e6f4ff;
+}
 
-    /* ZOOM FOTO */
-    .viewer {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: rgba(0,0,0,0.94);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      padding: 55px 15px 75px;
-    }
+.gallery-heading p {
+  color: var(--muted);
+  font-size: 11px;
+}
 
-    .viewer.show {
-      display: flex;
-    }
+/* GALLERY */
 
-    .viewer img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      transform: scale(1);
-      transition: transform 0.2s;
-      cursor: zoom-in;
-      user-select: none;
-    }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 13px;
+}
 
-    .viewer-close {
-      position: absolute;
-      top: 15px;
-      right: 20px;
-      color: white;
-      background: #263b50;
-      border: none;
-      border-radius: 50%;
-      width: 40px;
-      height: 40px;
-      font-size: 24px;
-      cursor: pointer;
-    }
+.memory-card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(103,201,255,.18);
+  background: rgba(255,255,255,.065);
+  box-shadow: 0 8px 25px rgba(0,0,0,.2);
+  animation: appear .45s ease both;
+  transition: .3s;
+}
 
-    .zoom-controls {
-      position: absolute;
-      bottom: 20px;
-      display: flex;
-      gap: 12px;
-    }
+.memory-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(103,201,255,.5);
+  box-shadow: 0 12px 30px rgba(0,0,0,.28);
+}
 
-    .zoom-controls button {
-      width: 42px;
-      height: 42px;
-      border: 1px solid #67c9ff;
-      border-radius: 50%;
-      background: #102b49;
-      color: white;
-      font-size: 22px;
-      cursor: pointer;
-    }
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-    /* RESPONSIVE */
-    @media (min-width: 650px) {
-      .gallery {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 17px;
-      }
+.media-box {
+  width: 100%;
+  aspect-ratio: 4/5;
+  background: #061426;
+  position: relative;
+  overflow: hidden;
+}
 
-      .container {
-        width: 90%;
-      }
-    }
+.media-box img,
+.media-box video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
 
-    @media (min-width: 950px) {
-      .gallery {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 20px;
-      }
+.media-box img {
+  cursor: zoom-in;
+  transition: .4s;
+}
 
-      .header h1 {
-        font-size: 42px;
-      }
-    }
-  </style>
+.memory-card:hover .media-box img {
+  transform: scale(1.035);
+}
+
+.type-label {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  color: white;
+  background: rgba(0,0,0,.65);
+  backdrop-filter: blur(8px);
+  font-size: 9px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+.loading,
+.empty,
+.error {
+  grid-column: 1/-1;
+  padding: 50px 15px;
+  text-align: center;
+  border-radius: 16px;
+  border: 1px solid rgba(103,201,255,.18);
+  background: var(--panel);
+  color: #bad2e8;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.error {
+  color: #ffb5b5;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  margin-top: 45px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(103,201,255,.15);
+  color: #829db8;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.footer .quote {
+  color: #b7d5ed;
+  font-style: italic;
+  margin-top: 10px;
+  letter-spacing: 0;
+}
+
+.back-btn {
+  display: inline-block;
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(135deg,#168cff,#1761ad);
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 12px;
+  margin-top: 23px;
+  box-shadow: 0 0 18px #168cff45;
+  transition: .3s;
+}
+
+.back-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px #168cff80;
+}
+
+/* PHOTO VIEWER */
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 15px 80px;
+  background: rgba(0,0,0,.96);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+.viewer.show {
+  display: flex;
+}
+
+.viewer img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform .2s;
+  cursor: zoom-in;
+  user-select: none;
+  touch-action: pan-x pan-y;
+}
+
+.viewer-close {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #42617d;
+  border-radius: 50%;
+  background: #102b49;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.zoom-controls {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.zoom-controls button {
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--blue);
+  border-radius: 50%;
+  background: #102b49;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media(min-width:650px) {
+  .gallery {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+  }
+
+  .container {
+    width: 90%;
+  }
+}
+
+@media(min-width:1000px) {
+  .gallery {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 20px;
+  }
+
+  .container {
+    width: 88%;
+  }
+}
+
+@media(max-width:380px) {
+  .filter-btn {
+    font-size: 11px;
+    padding: 10px 5px;
+  }
+
+  .gallery {
+    gap: 9px;
+  }
+
+  .memory-card {
+    border-radius: 12px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <div class="container">
+<div class="container">
 
-    <!-- HEADER -->
-    <header class="header">
+  <header class="header">
+    <div class="logo-wrap">
       <img src="logo.jpg" class="logo" alt="Logo F4">
-
-      <h1>MEMORIES</h1>
-      <p>F4 • SMAN 2 ENOK</p>
-
-      <div class="subtitle">
-        Every moment becomes a memory.
-      </div>
-    </header>
-
-    <!-- TOMBOL OPERATOR RAHASIA -->
-    <div class="secret-area">
-      <a href="operator.html" class="secret-btn">
-        ◈ akses operator
-      </a>
     </div>
 
-    <!-- FILTER -->
+    <h1>MEMORIES</h1>
+    <p class="school">F4 • SMAN 2 ENOK</p>
+    <div class="line"></div>
+
+    <p class="subtitle">
+      Every moment becomes a memory.
+    </p>
+  </header>
+
+  <!-- AKSES RAHASIA -->
+  <div class="secret-area">
+    <a href="operator.html" class="secret-btn">
+      ◈ PRIVATE ACCESS
+    </a>
+  </div>
+
+  <!-- FILTER -->
+  <section class="filter-wrapper">
+    <p class="filter-title">EXPLORE MEMORIES</p>
+
     <div class="filter-area">
       <button class="filter-btn active" data-filter="all">
-        Semua
+        ✦ Semua
       </button>
 
       <button class="filter-btn" data-filter="photo">
-        Foto
+        ▣ Foto
       </button>
 
       <button class="filter-btn" data-filter="video">
-        Video
+        ▶ Video
       </button>
     </div>
+  </section>
 
-    <!-- INFO GALERI -->
-    <div class="info">
-      <span>Kenangan Kelas F4</span>
-      <span id="total">Memuat...</span>
-    </div>
-
-    <!-- GALERI -->
-    <main class="gallery" id="gallery">
-      <div class="loading">
-        Memuat kenangan F4...
-      </div>
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-      <p>CLASS F4 • SMAN 2 ENOK</p>
-      <p style="margin-top:7px;">
-        Tiada yang lebih indah dari kebersamaan.
-      </p>
-
-      <a href="index.html" class="back-btn">
-        ← Kembali ke Beranda
-      </a>
-    </footer>
-
+  <!-- JUDUL GALERI -->
+  <div class="gallery-heading">
+    <h2>✧ Kenangan Kelas F4</h2>
+    <p id="total">Memuat...</p>
   </div>
 
-  <!-- PEMBUKA FOTO -->
-  <div class="viewer" id="viewer">
-    <button class="viewer-close" id="closeViewer">×</button>
-
-    <img id="viewerImage" src="" alt="Foto kenangan">
-
-    <div class="zoom-controls">
-      <button id="zoomOut">−</button>
-      <button id="zoomIn">+</button>
-      <button id="zoomReset">⟳</button>
+  <!-- GALERI -->
+  <main class="gallery" id="gallery">
+    <div class="loading">
+      <div>✦</div>
+      Sedang mengumpulkan kenangan...
     </div>
+  </main>
+
+  <footer class="footer">
+    <p>CLASS F4 • SMAN 2 ENOK</p>
+    <p class="quote">
+      Tiada yang lebih indah dari kebersamaan.
+    </p>
+
+    <a href="index.html" class="back-btn">
+      ← Kembali ke Beranda
+    </a>
+  </footer>
+
+</div>
+
+<!-- PEMBUKA FOTO -->
+<div class="viewer" id="viewer">
+  <button class="viewer-close" id="closeViewer">×</button>
+  <img id="viewerImage" src="" alt="Foto kenangan">
+
+  <div class="zoom-controls">
+    <button id="zoomOut">−</button>
+    <button id="zoomIn">+</button>
+    <button id="zoomReset">⟳</button>
   </div>
+</div>
 
-  <script>
-    // ==================================
-    // 1. PENGATURAN SUPABASE
-    // ==================================
+<script>
+/* =================================
+   1. SUPABASE CONFIGURATION
+================================= */
 
-    const SUPABASE_URL =
-      "https://kyipbrhojcplpevyfbmn.supabase.co";
+const SUPABASE_URL =
+  "https://frelovzokqmorhcdsrdi.supabase.co";
 
-    const SUPABASE_KEY =
-      "sb_publishable_Vs7AWQc12WbMpl9DseFwSg_Ybe7McbE";
+const SUPABASE_KEY =
+  "sb_publishable_FLAT75_HbJsNrpHhl1fTxg_Wjn5TYnQ";
 
-    const BUCKET_NAME = "memories";
+const BUCKET_NAME = "memories";
 
-    const db = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
-
-
-    // ==================================
-    // 2. ELEMEN HALAMAN
-    // ==================================
-
-    const gallery = document.getElementById("gallery");
-    const total = document.getElementById("total");
-    const filterButtons =
-      document.querySelectorAll(".filter-btn");
-
-    let memories = [];
-    let activeFilter = "all";
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 
-    // ==================================
-    // 3. CEK JENIS FILE
-    // ==================================
+/* =================================
+   2. ELEMENTS
+================================= */
 
-    function getFileType(file) {
-      const mime = file.metadata?.mimetype || "";
-      const name = file.name.toLowerCase();
+const gallery = document.getElementById("gallery");
+const total = document.getElementById("total");
 
-      if (
-        mime.startsWith("image/") ||
-        /\.(jpg|jpeg|png|gif|webp|bmp|avif)$/i.test(name)
-      ) {
-        return "photo";
-      }
+const filterButtons =
+  document.querySelectorAll(".filter-btn");
 
-      if (
-        mime.startsWith("video/") ||
-        /\.(mp4|webm|mov|m4v|ogv)$/i.test(name)
-      ) {
-        return "video";
-      }
-
-      return null;
-    }
+let memories = [];
+let activeFilter = "all";
 
 
-    // ==================================
-    // 4. MENGAMBIL DATA DARI SUPABASE
-    // ==================================
+/* =================================
+   3. FILE TYPE
+================================= */
 
-    async function loadMemories() {
-      gallery.innerHTML = `
-        <div class="loading">
-          Memuat kenangan F4...
-        </div>
-      `;
+function getFileType(file) {
+  const mime = file.metadata?.mimetype || "";
+  const name = file.name.toLowerCase();
 
-      try {
-        const { data, error } = await db
+  if (
+    mime.startsWith("image/") ||
+    /\.(jpg|jpeg|png|gif|webp|bmp|avif)$/i.test(name)
+  ) {
+    return "photo";
+  }
+
+  if (
+    mime.startsWith("video/") ||
+    /\.(mp4|webm|mov|m4v|ogv)$/i.test(name)
+  ) {
+    return "video";
+  }
+
+  return null;
+}
+
+
+/* =================================
+   4. LOAD SUPABASE
+================================= */
+
+async function loadMemories() {
+
+  gallery.innerHTML = `
+    <div class="loading">
+      ✦ Sedang mengumpulkan kenangan...
+    </div>
+  `;
+
+  try {
+
+    const { data, error } = await db
+      .storage
+      .from(BUCKET_NAME)
+      .list("", {
+        limit: 1000,
+        sortBy: {
+          column: "created_at",
+          order: "desc"
+        }
+      });
+
+    if (error) throw error;
+
+    memories = (data || [])
+      .filter(file =>
+        file.name &&
+        file.name !== ".emptyFolderPlaceholder"
+      )
+      .map(file => {
+
+        const type = getFileType(file);
+
+        if (!type) return null;
+
+        const { data: publicData } = db
           .storage
           .from(BUCKET_NAME)
-          .list("", {
-            limit: 1000,
-            sortBy: {
-              column: "created_at",
-              order: "desc"
-            }
-          });
+          .getPublicUrl(file.name);
 
-        if (error) throw error;
+        return {
+          name: file.name,
+          type: type,
+          url: publicData.publicUrl,
+          date: file.created_at || file.updated_at || ""
+        };
 
-        memories = (data || [])
-          .filter(file => file.name && file.name !== ".emptyFolderPlaceholder")
-          .map(file => {
-            const type = getFileType(file);
+      })
+      .filter(Boolean);
 
-            if (!type) return null;
+    memories.sort((a,b) =>
+      new Date(b.date) - new Date(a.date)
+    );
 
-            const { data: publicData } = db
-              .storage
-              .from(BUCKET_NAME)
-              .getPublicUrl(file.name);
+    renderGallery();
 
-            return {
-              name: file.name,
-              type: type,
-              url: publicData.publicUrl,
-              date: file.created_at || file.updated_at || ""
-            };
-          })
-          .filter(Boolean);
+  } catch(error) {
 
-        // Urutkan terbaru ke terlama
-        memories.sort((a, b) => {
-          return new Date(b.date) - new Date(a.date);
-        });
+    console.error("Supabase error:", error);
 
-        renderGallery();
+    gallery.innerHTML = `
+      <div class="error">
+        ✕ Gagal memuat kenangan.<br>
+        Periksa koneksi dan pengaturan Supabase.
+      </div>
+    `;
 
-      } catch (error) {
-        console.error("Supabase error:", error);
-
-        gallery.innerHTML = `
-          <div class="error">
-            Gagal memuat kenangan.<br>
-            Periksa koneksi atau pengaturan Supabase.
-          </div>
-        `;
-
-        total.textContent = "Gagal memuat";
-      }
-    }
+    total.textContent = "Gagal memuat";
+  }
+}
 
 
-    // ==================================
-    // 5. MENAMPILKAN GALERI
-    // ==================================
+/* =================================
+   5. RENDER GALLERY
+================================= */
 
-    function renderGallery() {
-      gallery.innerHTML = "";
+function renderGallery() {
 
-      let filtered = memories;
+  gallery.innerHTML = "";
 
-      if (activeFilter !== "all") {
-        filtered = memories.filter(item => {
-          return item.type === activeFilter;
-        });
-      }
+  let filtered = memories;
 
-      total.textContent =
-        filtered.length + " kenangan";
+  if (activeFilter !== "all") {
+    filtered = memories.filter(item =>
+      item.type === activeFilter
+    );
+  }
 
-      if (filtered.length === 0) {
-        gallery.innerHTML = `
-          <div class="empty">
-            Belum ada kenangan di kategori ini.
-          </div>
-        `;
-        return;
-      }
+  total.textContent =
+    filtered.length + " kenangan";
 
-      filtered.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "memory-card";
+  if (filtered.length === 0) {
+    gallery.innerHTML = `
+      <div class="empty">
+        ✧ Belum ada kenangan di kategori ini.
+      </div>
+    `;
+    return;
+  }
 
-        const mediaBox = document.createElement("div");
-        mediaBox.className = "media-box";
+  filtered.forEach(item => {
 
-        const label = document.createElement("span");
-        label.className = "type-label";
-        label.textContent =
-          item.type === "photo" ? "FOTO" : "VIDEO";
+    const card = document.createElement("article");
+    card.className = "memory-card";
 
-        mediaBox.appendChild(label);
+    const mediaBox = document.createElement("div");
+    mediaBox.className = "media-box";
 
-        if (item.type === "photo") {
-          const img = document.createElement("img");
+    const label = document.createElement("span");
+    label.className = "type-label";
 
-          img.src = item.url;
-          img.alt = "Kenangan F4";
-          img.loading = "lazy";
+    label.textContent =
+      item.type === "photo" ? "▣ FOTO" : "▶ VIDEO";
 
-          img.addEventListener("click", () => {
-            openViewer(item.url);
-          });
+    mediaBox.appendChild(label);
 
-          mediaBox.appendChild(img);
+    if (item.type === "photo") {
 
-        } else {
-          const video = document.createElement("video");
+      const img = document.createElement("img");
 
-          video.src = item.url;
-          video.controls = true;
-          video.preload = "metadata";
-          video.playsInline = true;
+      img.src = item.url;
+      img.alt = "Kenangan F4";
+      img.loading = "lazy";
 
-          mediaBox.appendChild(video);
-        }
-
-        card.appendChild(mediaBox);
-        gallery.appendChild(card);
-      });
-    }
-
-
-    // ==================================
-    // 6. FILTER FOTO DAN VIDEO
-    // ==================================
-
-    filterButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        filterButtons.forEach(btn => {
-          btn.classList.remove("active");
-        });
-
-        button.classList.add("active");
-
-        activeFilter = button.dataset.filter;
-
-        renderGallery();
-      });
-    });
-
-
-    // ==================================
-    // 7. ZOOM FOTO
-    // ==================================
-
-    const viewer = document.getElementById("viewer");
-    const viewerImage = document.getElementById("viewerImage");
-
-    let zoom = 1;
-
-    function openViewer(url) {
-      viewerImage.src = url;
-      viewer.classList.add("show");
-      zoom = 1;
-      updateZoom();
-    }
-
-    function closeViewer() {
-      viewer.classList.remove("show");
-      viewerImage.src = "";
-      zoom = 1;
-    }
-
-    function updateZoom() {
-      viewerImage.style.transform = `scale(${zoom})`;
-    }
-
-    document
-      .getElementById("closeViewer")
-      .addEventListener("click", closeViewer);
-
-    document
-      .getElementById("zoomIn")
-      .addEventListener("click", () => {
-        zoom = Math.min(zoom + 0.25, 4);
-        updateZoom();
+      img.addEventListener("click", () => {
+        openViewer(item.url);
       });
 
-    document
-      .getElementById("zoomOut")
-      .addEventListener("click", () => {
-        zoom = Math.max(zoom - 0.25, 1);
-        updateZoom();
-      });
+      mediaBox.appendChild(img);
 
-    document
-      .getElementById("zoomReset")
-      .addEventListener("click", () => {
-        zoom = 1;
-        updateZoom();
-      });
+    } else {
 
-    viewer.addEventListener("click", event => {
-      if (event.target === viewer) {
-        closeViewer();
-      }
-    });
+      const video = document.createElement("video");
 
-    viewerImage.addEventListener("dblclick", () => {
-      zoom = zoom === 1 ? 2 : 1;
-      updateZoom();
-    });
+      video.src = item.url;
+      video.controls = true;
+      video.preload = "metadata";
+      video.playsInline = true;
 
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        closeViewer();
-      }
-    });
+      mediaBox.appendChild(video);
+    }
+
+    card.appendChild(mediaBox);
+    gallery.appendChild(card);
+  });
+}
 
 
-    // ==================================
-    // 8. JALANKAN HALAMAN
-    // ==================================
+/* =================================
+   6. FILTER
+================================= */
 
-    loadMemories();
+filterButtons.forEach(button => {
 
-  </script>
+  button.addEventListener("click", () => {
+
+    filterButtons.forEach(btn =>
+      btn.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    activeFilter = button.dataset.filter;
+
+    renderGallery();
+  });
+
+});
+
+
+/* =================================
+   7. PHOTO VIEWER & ZOOM
+================================= */
+
+const viewer = document.getElementById("viewer");
+const viewerImage = document.getElementById("viewerImage");
+
+let zoom = 1;
+
+function openViewer(url) {
+
+  viewerImage.src = url;
+  viewer.classList.add("show");
+
+  zoom = 1;
+  updateZoom();
+
+}
+
+function closeViewer() {
+
+  viewer.classList.remove("show");
+  viewerImage.src = "";
+
+  zoom = 1;
+}
+
+function updateZoom() {
+  viewerImage.style.transform = `scale(${zoom})`;
+}
+
+document.getElementById("closeViewer")
+  .addEventListener("click", closeViewer);
+
+document.getElementById("zoomIn")
+  .addEventListener("click", () => {
+    zoom = Math.min(zoom + .25, 4);
+    updateZoom();
+  });
+
+document.getElementById("zoomOut")
+  .addEventListener("click", () => {
+    zoom = Math.max(zoom - .25, 1);
+    updateZoom();
+  });
+
+document.getElementById("zoomReset")
+  .addEventListener("click", () => {
+    zoom = 1;
+    updateZoom();
+  });
+
+viewer.addEventListener("click", event => {
+  if (event.target === viewer) {
+    closeViewer();
+  }
+});
+
+viewerImage.addEventListener("dblclick", () => {
+  zoom = zoom === 1 ? 2 : 1;
+  updateZoom();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeViewer();
+  }
+});
+
+
+/* =================================
+   8. START
+================================= */
+
+loadMemories();
+
+</script>
 
 </body>
 </html>
