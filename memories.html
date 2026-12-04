@@ -973,62 +973,77 @@ muatMemories();
 
 
 
-<!-- Library Supabase (Kalau di atas udah ada, baris ini boleh dihapus) -->
+
+  <!-- SCRIPT SUPABASE (VERSI FINAL) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-  // 1. Inisialisasi Koneksi (Pakai URL & Key Baru)
+  // 1. Inisialisasi Supabase
   const supabaseUrl = 'https://frelovzokqmorhcdsrdi.supabase.co';
   const supabaseKey = 'sb_publishable_FLAT75_HbJsNrpHhl1fTxg_Wjn5TYnQ';
   const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
 
-  // 2. Konfigurasi BUCKET
-  const BUCKET = 'foto-kelas';
-  
-  // PENTING: GANTI 'memories' INI DENGAN NAMA FOLDER DI SUPABASE KAMU
-  const RAK = 'memories'; 
-  
-  const gFoto = document.getElementById('galeriFoto');
-  const gVideo = document.getElementById('galeriVideo');
-  const sudah = new Set(); 
+  // 2. Konfigurasi (SESUAIKAN DENGAN SUPABASE KAMU)
+  const BUCKET = 'memories'; // Nama bucket kamu
+  const RAK = 'memories';    // Nama folder di dalam bucket
 
-  // 3. Fungsi Tampilkan Foto
+  // 3. Ambil Elemen HTML
+  const gallery = document.getElementById('gallery');
+  const viewer = document.getElementById('viewer');
+  const viewerContent = document.getElementById('viewerContent');
+  const statusText = document.getElementById('status');
+  const emptyMessage = document.getElementById('emptyMessage');
+  const sudah = new Set();
+  let filterAktif = 'all';
+
+  // 4. Fungsi Tampilkan Foto
   function tambahFoto(url) {
-    if (!gFoto) return; 
     const item = document.createElement('div');
-    item.className = 'foto-item';
+    item.className = 'media-card';
+    item.dataset.type = 'photo';
     item.innerHTML = `
-      <img src="${url}" alt="Foto" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); margin-bottom: 10px;">
+      <span class="media-type">FOTO</span>
+      <button class="expand-btn" onclick="openPhoto('${url}')">⛶</button>
+      <img src="${url}" alt="Foto F4" loading="lazy">
     `;
-    gFoto.appendChild(item);
+    gallery.appendChild(item);
   }
 
-  // 4. Fungsi Tampilkan Video
+  // 5. Fungsi Tampilkan Video (Anti Layar Hitam)
   function tambahVideo(url) {
-    if (!gVideo) return; 
     const item = document.createElement('div');
-    item.className = 'video-item';
+    item.className = 'media-card';
+    item.dataset.type = 'video';
+    const videoThumbUrl = url + '#t=0.1'; // Trik biar muncul thumbnail
+
     item.innerHTML = `
-      <video preload="metadata" controls style="width: 100%; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); margin-bottom: 10px;">
-        <source src="${url}" type="video/mp4">
-      </video>
+      <span class="media-type">VIDEO</span>
+      <button class="expand-btn" onclick="openVideo('${url}')">⛶</button>
+      <video src="${videoThumbUrl}" preload="metadata" playsinline muted oncontextmenu="return false;"></video>
+      <div class="play-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </div>
     `;
-    gVideo.appendChild(item);
+
+    item.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('expand-btn')) openVideo(url);
+    });
+    gallery.appendChild(item);
   }
 
-  // 5. Fungsi Tarik Data
+  // 6. Fungsi Tarik Data
   async function muat() {
     const { data, error } = await supabase.storage.from(BUCKET)
       .list(RAK, { limit: 100, sortBy: { column: 'created_at', order: 'asc' } });
       
     if (error) { 
       console.error('Supabase Error:', error.message); 
+      statusText.textContent = 'Gagal memuat media.';
       return; 
     }
 
     data.forEach(f => {
       if (f.name === '.emptyFolderPlaceholder' || sudah.has(f.name)) return;
-
       const path = RAK ? RAK + '/' + f.name : f.name;
       const url = supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
       
@@ -1040,12 +1055,60 @@ muatMemories();
         sudah.add(f.name);
       }
     });
+    perbaruiJumlah();
   }
 
-  muat(); // Jalankan saat dibuka
-  setInterval(muat, 30000); // Refresh tiap 30 detik
+  // 7. Filter
+  document.querySelectorAll('.filter-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      filterAktif = button.dataset.filter;
+      terapkanFilter();
+    });
+  });
+
+  function terapkanFilter() {
+    let jumlah = 0;
+    document.querySelectorAll('.media-card').forEach(card => {
+      const tampil = filterAktif === 'all' || card.dataset.type === filterAktif;
+      card.hidden = !tampil;
+      if (tampil) jumlah++;
+    });
+    emptyMessage.style.display = jumlah === 0 ? 'block' : 'none';
+  }
+
+  function perbaruiJumlah() {
+    const jumlah = gallery.querySelectorAll('.media-card').length;
+    statusText.textContent = jumlah === 0 ? 'Belum ada media.' : jumlah + ' media berhasil ditampilkan.';
+    terapkanFilter();
+  }
+
+  // 8. Buka Media
+  function openPhoto(url) {
+    viewerContent.innerHTML = `<button class="close-viewer" onclick="closeViewer()">&times;</button><img src="${url}" style="max-width:100%; max-height:100%; border-radius:10px;">`;
+    viewer.classList.add('show');
+  }
+
+  function openVideo(url) {
+    viewerContent.innerHTML = `<button class="close-viewer" onclick="closeViewer()">&times;</button><video src="${url}" controls autoplay playsinline style="max-width:100%; max-height:100%; border-radius:10px;"></video>`;
+    viewer.classList.add('show');
+  }
+
+  function closeViewer() {
+    viewer.classList.remove('show');
+    viewerContent.innerHTML = '';
+  }
+
+  viewer.addEventListener('click', (e) => { if (e.target === viewer) closeViewer(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeViewer(); });
+
+  // 9. Jalankan
+  muat();
 </script>
 
+
+  
   
 </body>
 </html>
